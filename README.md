@@ -33,7 +33,7 @@ The system follows a standard **encoder-decoder** structure:
   - Takes image features + previously generated words to predict the next word.  
   - Uses positional encoding to maintain sequence order.  
 - **Tokenizer**:  
-  - Uses Hugging Face’s `bert-base-uncased` tokenizer for text handling.
+  - Uses Hugging Face's `bert-base-uncased` tokenizer for text handling.
 
 ---
 
@@ -45,51 +45,71 @@ The system follows a standard **encoder-decoder** structure:
    ```bash
    git clone https://github.com/sujankarthikm/image-captioning.git
    cd image-captioning
-Install dependencies:
+   ```
 
-npm install
-# or
-pnpm install
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+3. **Start the Flask server**:
+   ```bash
+   python main.py
+   ```
 
-Start development server:
+### 🔹 Frontend (Next.js)
 
-npm run dev
+1. **Navigate to frontend directory**:
+   ```bash
+   cd image-captioner-frontend
+   ```
 
-🚀 Usage
+2. **Install dependencies**:
+   ```bash
+   npm install
+   # or
+   pnpm install
+   ```
 
-Start both the backend (Flask) and frontend (Next.js).
+3. **Start development server**:
+   ```bash
+   npm run dev
+   ```
 
-Open the frontend in your browser.
+---
 
-Upload an image (drag & drop supported).
+## 🚀 Usage
 
-The frontend sends the image to the Flask API.
+1. Start both the backend (Flask) and frontend (Next.js).
+2. Open the frontend in your browser.
+3. Upload an image (drag & drop supported).
+4. The frontend sends the image to the Flask API.
+5. The API uses the trained model to generate a caption.
+6. The caption is displayed on the webpage.
 
-The API uses the trained model to generate a caption.
+---
 
-The caption is displayed on the webpage.
+## 📂 Repository Structure
 
-📂 Repository Structure
+```
 image-captioning/
-│── archive/                # Dataset (Images + captions.txt)
-│── firstcode.ipynb         # Training notebook
-│── xai.ipynb               # SHAP explainability notebook
-│── main.py                 # Flask backend server
-│── main1.py                # Alternative Flask server
-│── requirements.txt        # Python dependencies
-│── image-captioner-frontend/
-│    ├── package.json       # Frontend dependencies
-│    ├── pages/             # Next.js pages
-│    └── components/        # UI components
+├── archive/                # Dataset (Images + captions.txt)
+├── firstcode.ipynb         # Training notebook
+├── xai.ipynb               # SHAP explainability notebook
+├── main.py                 # Flask backend server
+├── main1.py                # Alternative Flask server
+├── requirements.txt        # Python dependencies
+└── image-captioner-frontend/
+    ├── package.json        # Frontend dependencies
+    ├── pages/              # Next.js pages
+    └── components/         # UI components
+```
 
-🧠 Explainability (XAI)
+---
 
-The xai.ipynb notebook uses SHAP to visualize feature importance.
+## 🧠 Explainability (XAI)
 
+The `xai.ipynb` notebook uses SHAP to visualize feature importance.  
 Highlights which image regions influenced specific words in the caption.
 
-📜 License
-
-This project is licensed under the MIT License.
-You’re free to use, modify, and distribute this project with attribution.
+---
